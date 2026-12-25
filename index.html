@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Taki's Soccer 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#08111f">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="pens" hidden><canvas id="pcanvas" width="780" height="360"></canvas></div>
+  <div id="show" hidden></div>
+  <div id="splash"><b>TAKI'S SOCCER</b><span>2027</span><i></i></div>
+  <section id="captain" class="screen">
+    <header><h2>Choose your captain</h2></header>
+    <div id="captains"></div>
+  </section>
+  <section id="coach" class="screen">
+    <header><h2>Choose your coach</h2></header>
+    <div id="coaches"></div>
+  </section>
+  <section id="home" class="screen">
+    <header>
+      <div class="club"><i id="badge"></i><div><h1 id="title">Takiyudeen FC</h1><p id="record"></p></div></div>
+      <p id="result">Season 1</p>
+    </header>
+    <div class="dash">
+      <button id="hero" data-go="captain" aria-label="Change captain"></button>
+      <div class="main">
+        <button id="play" class="tile big"><span id="versus"></span><span id="playtext">Play match</span><small id="next"></small></button>
+        <button id="boss" data-go="coach"></button>
+      </div>
+      <div class="side">
+        <button class="tile blue" data-go="team">My team<small id="rating"></small></button>
+        <button class="tile purple" data-go="league">Competitions<small id="place"></small></button>
+        <button class="tile orange" data-go="custom">Customise<small>Kit, name, level</small></button>
+      </div>
+    </div>
+  </section>
+  <section id="team" class="screen">
+    <header><button class="back" data-go="home">Back</button><h2>Tap two players to swap</h2><button class="back" id="formation"></button></header>
+    <div id="board"><div id="field"></div><div id="subs"></div></div>
+  </section>
+  <section id="league" class="screen">
+    <header><button class="back" data-go="home">Back</button><div id="tabs" class="row"></div></header>
+    <div id="scroll"><div id="games"></div><table id="table"></table></div>
+  </section>
+  <section id="custom" class="screen">
+    <header><button class="back" data-go="home">Back</button><h2>Customise</h2></header>
+    <div class="options">
+      <label>Club name <input id="club" maxlength="18" value="Takiyudeen FC"></label>
+      <div>Kit colour <span id="kits"></span></div>
+      <button id="real"></button><button id="weather"></button><button id="music"></button><button id="song">Choose my song</button><input id="songfile" type="file" accept="audio/*" hidden><button id="names"></button><button id="boots"></button><button id="ball"></button><button id="talk"></button><button id="party"></button><button id="level"></button><button id="minutes"></button><button id="stadium"></button><button id="crest"></button><button id="sound"></button><button id="fresh">Start a new career</button>
+    </div>
+  </section>
+  <section id="match">
+    <canvas id="pitch" width="880" height="420"></canvas>
+    <div id="stick"><div id="knob"></div></div>
+    <button class="pad" id="pass">Pass</button>
+    <button class="pad" id="through">Through</button>
+    <button class="pad" id="skill">Skill</button>
+    <button class="pad" id="shoot">Shoot</button>
+    <button class="pad" id="sprint">Sprint</button>
+    <button id="pause" aria-label="Pause">II</button>
+    <div id="subsui" hidden>
+      <p id="subtitle"></p>
+      <div class="cols"><div id="onpitch"></div><div id="onbench"></div></div>
+      <button id="subsdone">Done</button>
+    </div>
+    <div id="menu" hidden>
+      <b id="mhead">PAUSED</b><h2 id="mscore"></h2><p id="mtime"></p>
+      <table id="mstats"></table>
+      <div class="row"><button id="msubs">Substitutions</button></div>
+      <div class="row"><button id="mtactic"></button><button id="msound"></button></div>
+      <div class="row"><button id="quit">Quit match</button><button id="resume">Resume</button></div>
+    </div>
+  </section>
+</div>
+<script src="js/data.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/clubs.js"></script>
+<script src="js/music.js"></script>
+<script src="js/shows.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/save.js"></script>
+<script src="js/comps.js"></script>
+<script src="js/pens.js"></script>
+<script src="js/match.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
